@@ -13,16 +13,17 @@ Module log_distribution_data_mod
   Public :: Log_Distribution_Data
 !
   Type Log_Distribution_Data
+     Private
+     Type ( Random_Number_Data ) :: RND
   Contains
     Procedure :: Log_Distribution
   End Type Log_Distribution_Data
 !
   Interface
 !
-     Module Function Log_Distribution ( LDD, RND, Alpha, debug ) Result ( ans )
+     Module Function Log_Distribution ( LDD, Alpha, debug ) Result ( ans )
        Implicit None
        Class ( Log_Distribution_Data ), Intent(inout) :: LDD
-       Type ( Random_Number_Data ),     Intent(inout) :: RND
        Real(KIND=rkind),                Intent(in)    :: Alpha
        Logical, Optional,               Intent(in)    :: debug
        Integer(KIND=ikind)                            :: ans

@@ -8,10 +8,10 @@ Objects created
 - Log_Distribution_Data
 
 Public functions
-- Log_Distribution ( RND, Alpha, debug )
+- Log_Distribution ( Alpha, debug= )
    * RND    - Random_Number_Data: the random number data type to generate random numbers
    * Alpha  - rkind: the distribution parameter
-   * debug  - logical, Optional: a debug flag with the default = `.false.` or no debug
+   * debug  - logical,Optional: a debug flag with the default = `.false.` or no debug
    * Result - ikind: the result of the log distribution(alpha)
 
 Public subroutines
@@ -24,16 +24,14 @@ Public data
 
 ```fortran
 Use kind_parameters_mod
-Use random_number_data_mod
 Use log_distribution_data_mod
 !
 Integer(KIND=ikind)            :: ans
 Real(KIND=rkind)               :: alpha
-Type ( Random_Number_Data )    :: RND
 Type ( Log_Distribution_Data ) :: LD
 !
 alpha = 3.4_rkind
-ans = LD%Log_Distribution ( RND, alpha )
+ans = LD%Log_Distribution ( alpha )
 ```
 
 # Called Objects

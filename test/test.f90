@@ -2,20 +2,18 @@ Program test
 !
   Use kind_parameters_mod
   Use command_line_argument_data_mod
-  Use random_number_data_mod
   Use log_distribution_data_mod
 !
   Implicit None
 !
   Integer(KIND=ikind), Parameter                 :: N=10
   Integer(KIND=ikind)                            :: i, j, LU, LD
-  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 11, 1, 2, 2, 1, 1,  2, 1, 1, 1, 4, 1, 1, 6, 2, 3, 10, 2, 2, 1 ], [N,2] )
+  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 2, 1, 1, 1, 1, 1, 1, 2, 1, 1,   3, 8, 2, 2, 2, 1, 1, 5, 1, 1 ], [N,2] )
   Real(KIND=rkind),               Dimension(  2) :: alpha
   Character(LEN=1024)                            :: FILE
   Logical                                        :: Error
 !
   Type ( Command_Line_Argument_Data )            :: CLAD
-  Type ( Random_Number_Data )                    :: RND
   Type ( Log_Distribution_Data )                 :: LDD
 !
 ! Get the file anme with the input data
@@ -32,7 +30,7 @@ Program test
 !
   Do j = 1, 2
      Do i = 1, N
-        LD = LDD%Log_Distribution ( RND, alpha(j) )
+        LD = LDD%Log_Distribution ( alpha(j) )
         If ( LD .ne. Ans(i,j) ) Then
            Write (*,'(a,4(i2,1x))') 'j,i,LD,Ans = ', j, i, LD, Ans(i,j)
            Error Stop "Value failed"

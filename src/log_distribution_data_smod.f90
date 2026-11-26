@@ -1,7 +1,5 @@
 Submodule ( log_distribution_data_mod ) log_distribution_data_smod
 !
-  Use kind_parameters_mod
-!
   Implicit None
 !
 Contains
@@ -32,8 +30,12 @@ Contains
        yes = .false.
     End If
 !
+    If ( .not. LDD%RND%get_RN_Init() ) Then
+       u1 = LDD%RND%RN ( 1234567890_ikind )
+    End If
+!
     t = ( -alpha ) / log ( 1.0_rkind - alpha )
-    u1 = RND%RN()
+    u1 = LDD%RND%RN()
     ans = 1_ikind
     p   = t
     If ( yes ) cnt = 0_ikind
