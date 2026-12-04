@@ -7,8 +7,8 @@ Program test
   Implicit None
 !
   Integer(KIND=ikind), Parameter                 :: N=10
-  Integer(KIND=ikind)                            :: i, j, LU, LD
-  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 2, 1, 1, 1, 1, 1, 1, 2, 1, 1,   3, 8, 2, 2, 2, 1, 1, 5, 1, 1 ], [N,2] )
+  Integer(KIND=ikind)                            :: i, j, LU, LD   !  1  2  3  4  5  6  7  8  9  0    1  2  3  4  5  6  7  8  9  0
+  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 1, 1, 1, 1, 1, 1, 1, 2, 2, 1,   1, 1, 1, 3, 6, 1, 2, 1, 2, 2 ], [N,2] )
   Real(KIND=rkind),               Dimension(  2) :: alpha
   Character(LEN=1024)                            :: FILE
   Logical                                        :: Error
