@@ -17,6 +17,7 @@ Module log_distribution_data_mod
      Type ( Random_Number_Data ) :: RND
   Contains
     Procedure :: Log_Distribution
+    Procedure :: Log_Distribution_Reset
   End Type Log_Distribution_Data
 !
   Interface
@@ -28,6 +29,12 @@ Module log_distribution_data_mod
        Logical, Optional,               Intent(in)    :: debug
        Integer(KIND=ikind)                            :: ans
      End Function Log_Distribution
+!
+     Module Function Log_Distribution_Reset ( LDD ) Result ( Success )
+       Implicit None
+       Class ( Log_Distribution_Data ), Intent(inout) :: LDD
+       Logical                                        :: Success
+     End Function Log_Distribution_Reset
 !
   End Interface
 !

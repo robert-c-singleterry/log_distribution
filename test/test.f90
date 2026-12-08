@@ -8,7 +8,7 @@ Program test
 !
   Integer(KIND=ikind), Parameter                 :: N=10
   Integer(KIND=ikind)                            :: i, j, LU, LD   !  1  2  3  4  5  6  7  8  9  0    1  2  3  4  5  6  7  8  9  0
-  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 1, 1, 1, 1, 1, 1, 1, 2, 2, 1,   1, 1, 1, 3, 6, 1, 2, 1, 2, 2 ], [N,2] )
+  Integer(KIND=ikind),            Dimension(N,2) :: Ans = reshape ( [ 2, 1,11, 1, 1, 8, 8, 1, 9, 4,   1, 1, 6, 1, 1, 5, 5, 1, 5, 3 ], [N,2] )
   Real(KIND=rkind),               Dimension(  2) :: alpha
   Character(LEN=1024)                            :: FILE
   Logical                                        :: Error
@@ -36,6 +36,9 @@ Program test
            Error Stop "Value failed"
         End If
      End Do
+     If ( .not. LDD%Log_Distribution_Reset() ) Then
+        Error Stop "Log_Distribution_Reset failed"
+     End If
   End Do
 !
 ! Test Passed
