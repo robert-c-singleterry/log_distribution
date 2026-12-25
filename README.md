@@ -8,10 +8,14 @@ Objects created
 - Log_Distribution_Data
 
 Public functions
-- Log_Distribution ( Alpha, debug= )
-   * RND    - Random_Number_Data: the random number data type to generate random numbers
+- set_Log_Distribution_Seed ( Seed )
+   * Seed   - ikind: the seed for the RND values
+   * Result - logical: .true. if successful, .false. if failed
+
+Public pure functions
+- Log_Distribution ( Alpha, index )
    * Alpha  - rkind: the distribution parameter
-   * debug  - logical,Optional: a debug flag with the default = `.false.` or no debug
+   * index  - ikind: a loop index if in a loop, 1 if not
    * Result - ikind: the result of the log distribution(alpha)
 
 Public subroutines
@@ -26,12 +30,19 @@ Public data
 Use kind_parameters_mod
 Use log_distribution_data_mod
 !
-Integer(KIND=ikind)            :: ans
+Integer(KIND=ikind)            :: i, ans, seed
 Real(KIND=rkind)               :: alpha
 Type ( Log_Distribution_Data ) :: LD
 !
+seed = 123456789_ikind
+If ( .not. LD%set_Log_distriubtion_Seed ( seed ) ) Error Stop "set_Seed failed"
+!
 alpha = 3.4_rkind
-ans = LD%Log_Distribution ( alpha )
+ans = LD%Log_Distribution ( alpha, 1_ikind )
+!
+Do i = 1, 1000_ikind
+   ans = LD%Log_Distribution ( alpha, i )
+End Do
 ```
 
 # Called Objects
@@ -45,4 +56,7 @@ No extra testing is needed.
 
 # Left to do
 
-- nothing
+1. GPU ultization
+2. Coarray utilization
+3. lfortran errors, gfortran can't handle do concurrent default ( none )
+4. flang can't handle real128

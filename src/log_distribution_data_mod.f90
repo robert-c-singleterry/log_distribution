@@ -17,24 +17,25 @@ Module log_distribution_data_mod
      Type ( Random_Number_Data ) :: RND
   Contains
     Procedure :: Log_Distribution
-    Procedure :: Log_Distribution_Reset
+    Procedure :: set_Log_Distribution_Seed
   End Type Log_Distribution_Data
 !
   Interface
 !
-     Module Function Log_Distribution ( LDD, Alpha, debug ) Result ( ans )
+     Module Pure Function Log_Distribution ( LDD, Alpha, index ) Result ( ans )
        Implicit None
-       Class ( Log_Distribution_Data ), Intent(inout) :: LDD
-       Real(KIND=rkind),                Intent(in)    :: Alpha
-       Logical, Optional,               Intent(in)    :: debug
-       Integer(KIND=ikind)                            :: ans
+       Class ( Log_Distribution_Data ), Intent(in) :: LDD
+       Real(KIND=rkind),                Intent(in) :: Alpha
+       Integer(KIND=ikind),             Intent(in) :: index
+       Integer(KIND=ikind)                         :: ans
      End Function Log_Distribution
 !
-     Module Function Log_Distribution_Reset ( LDD ) Result ( Success )
+     Module Function set_Log_Distribution_Seed ( LDD, Seed ) Result ( Success )
        Implicit None
-       Class ( Log_Distribution_Data ), Intent(inout) :: LDD
-       Logical                                        :: Success
-     End Function Log_Distribution_Reset
+       Class ( Log_Distribution_Data ), Intent(out) :: LDD
+       Integer(KIND=ikind),             Intent(in)  :: Seed
+       Logical                                      :: Success
+     End Function set_Log_Distribution_Seed
 !
   End Interface
 !
